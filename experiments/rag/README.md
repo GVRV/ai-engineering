@@ -127,7 +127,7 @@ A more detailed artefact file is generated as part of this eval generation which
 
 This server abstracts away making requests to Groq and using our fine-tuned `ag_news` model to reply to user questions.
 
-- Classifier `GVRV/ag_news` is finetuned for a 0.9441 accuracy on the test split
+- Classifier `GVRV/ag_news` is finetuned for a 0.9441 accuracy on the test split (LoRA adapter `GVRV/ag_news_lora` is trained on ~1.1% of the trainable parameters with an accuracy of `0.9026`)
 - Retrieval `SQuAD validation, gold-id` has a hit@1 of 0.625 and hit@5 of 0.864
 - Agent routing (10 questions): 10/10 using an automated eval harness
 

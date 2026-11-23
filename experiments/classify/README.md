@@ -14,10 +14,18 @@ Training started from the [distilbert/distilbert-base-uncased](https://huggingfa
 
 ### Accuracy
 
+For the full fine-tuned model (GVRV/ag_news):
 - Final Test split accuracy: 0.9441
 - Validation split accuracy at selection: 0.9462
 
 The minor gap of `0.0021` isn't significant enough to signal the model training was not successful.
+
+#### LoRA Accuracy
+
+For the LoRA adapter (GVRV/ag_news_lora) trained on 1.1% parameters trainable:
+- Final Test split accuracy: 0.9026
+
+Gap: 4.1 points. Ship the full model if you have the compute. Ship the adapter if you do not.
 
 #### Per-class Accuracy
 

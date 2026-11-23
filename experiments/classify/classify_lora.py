@@ -19,14 +19,14 @@ def main():
     }
     label2id = {v: k for k, v in id2label.items()}
 
-    tokenizer = AutoTokenizer.from_pretrained("./runs/day37/lora")
+    tokenizer = AutoTokenizer.from_pretrained("GVRV/ag_news_lora")
     base = AutoModelForSequenceClassification.from_pretrained(
         "distilbert-base-uncased",
         num_labels=4,
         id2label=id2label,
         label2id=label2id,
     )
-    model = PeftModel.from_pretrained(base, "./runs/day37/lora")
+    model = PeftModel.from_pretrained(base, "GVRV/ag_news_lora")
     model = model.merge_and_unload()
 
     clf = pipeline(
