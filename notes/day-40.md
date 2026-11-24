@@ -56,12 +56,12 @@ Average HNSW search time (ms): 0.0504727500356239
 
 # Notes
 
-Vectors in the index: 384
+Vectors in the index: 2067
 M: 32
-Top-1 agreements out of 20: 20
+Top-1 agreements out of 20: 20 (we are only comparing the IP with the HNSW here, the gold hit ID doesn't matter for this comparison)
 Dense search tim (ms): 0.0912458998755028
 HNSW search time (ms): 0.0504727500356239
-Would I use HNSW at this corpus size: yes, because we got the same result as the exhaustive dense search in a more performant search time.
+Would I use HNSW at this corpus size: yes, because we got the same result as the exhaustive dense search in a more performant search time (though in absolute terms, the performance upgrade is hardly noticeable by any human). As the corpus continues to grow, we might result in better performance with HNSW but search results might get degraded (but we'd have to continue to benchmark it then).
 
 What I still find shaky, in full sentences:
 - Are there other types of indexes/vector databases? What is industry standard?
