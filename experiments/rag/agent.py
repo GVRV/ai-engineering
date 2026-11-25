@@ -110,12 +110,16 @@ TOOL_FUNCS = {
 
 def ask_model(question: str) -> dict:
     clear_usage()
-    extra_messages = []
+    # Question is also LangGraph state
+    extra_messages = [] # LangGraph state
     f = open('/tmp/agent.jsonl', 'w')
 
     # Hard-limit 3 tool calls
+    # This 3 limit can be represented as an edge in LangGraph (we're repeating from the same node)
     for step in range(3):
         user_prompt = get_user_prompt(question)
+
+        # LangGraph Node
         response = complete_with_tool_calls(
             SYSTEM_PROMPT,
             user_prompt,
@@ -123,11 +127,13 @@ def ask_model(question: str) -> dict:
             tools=TOOLS
         )
 
+        # LangGraph conditional edge
         if not response.tool_calls:
             break
 
         extra_messages.append(response)
 
+        # LangGraph Conditional Edges to Tool nodes
         for call in response.tool_calls:
             call_id = call.id
             func_name = call.function.name
@@ -159,9 +165,11 @@ def ask_model(question: str) -> dict:
 
     f.close()
 
+    # Conditional Edge in LangGraph
     if not response.tool_calls:
         reply = response.content
     else:
+        # LangGraph node (call model without tools available)
         try:
             final_response = complete_with_tool_calls(
                 SYSTEM_PROMPT,
@@ -171,6 +179,7 @@ def ask_model(question: str) -> dict:
             )
             reply = final_response.content or "NOT_IN_SOURCE"
         except Exception as e:
+            # LangGraph conditional edge
             reply = f"STOPPED: model tried to call a tool after the cap ({e})"
 
     return {
