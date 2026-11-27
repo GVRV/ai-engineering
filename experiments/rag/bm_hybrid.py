@@ -113,4 +113,4 @@ for item in questions:
 print(tabulate(print_data, headers=headers, tablefmt="grid"))
 print(f"Total questions where Dense Hit@1 matches Gold ID: {dense_matches_gold} / {len(questions)}")
 print(f"Total questions where BM25 Hit@1 matches Gold ID: {bm_matches_gold} / {len(questions)}")
-print(f"Total questions where BM25 Hit@1 matches Gold ID: {rrf_matches_gold} / {len(questions)}")
+print(f"Total questions where RRF Hit@1 matches Gold ID: {rrf_matches_gold} / {len(questions)}")

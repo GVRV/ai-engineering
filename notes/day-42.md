@@ -59,7 +59,7 @@ I am not tuning the merge weight after I see the number.
 +---------+---------------+------------------+-----------------+----------------+
 Total questions where Dense Hit@1 matches Gold ID: 10 / 20
 Total questions where BM25 Hit@1 matches Gold ID: 14 / 20
-Total questions where BM25 Hit@1 matches Gold ID: 13 / 20
+Total questions where RRF Hit@1 matches Gold ID: 13 / 20
 
 # Notes
 
