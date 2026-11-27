@@ -68,7 +68,7 @@ BM25 hit@1: 14/20
 Hybrid hit@1: 13/20
 One question BM25 found that dense missed: 'What has given a boost to manufacturing in recent years?'
 One question dense found that BM25 missed: None
-Would I ship hybrid for this corpus: No, there's a marked degradation from the BM25 performance for this corpus. As we postulated from the theory, the hybrid RRF would help if the corpus contained natural language and exact terms but our corpus mostly leans towards the latter, so adding the hybrid ranking results in a little loss of performance.
+Would I ship hybrid for this corpus: No, BM25 alone beat both other methods on this set, and RRF diluted it. You would still reach for hybrid on a corpus that mixes natural language with rare identifiers. You would not ship it here, because the measurement says the simpler ranker is better.
 
 What I still find shaky, in full sentences:
 - In the industry, I'm guessing FDEs just experiment with the corpus and sample tasks to understand which retrieval mechanism works best in practice. Is that correct? Is a lot of trial and error involved or has the industry settled on a "common sense" baseline and then you either suffer the baseline (if you don't have time/resources) or you work your way up from there?
