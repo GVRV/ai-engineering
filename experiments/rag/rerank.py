@@ -64,7 +64,7 @@ total_ce_time = 0.0
 ce_matches_gold = 0
 
 for item in questions:
-    bm25_hits = [tokenized_contexts.index(c) for c in bm25.get_top_n(tokenize(item["question"]), tokenized_contexts, n=RANKING_CUTOFF)]
+    bm25_hits = [contexts.index(c) for c in bm25.get_top_n(tokenize(item["question"]), contexts, n=RANKING_CUTOFF)]
     bm25_hit1 = bm25_hits[0]
 
     gold_hit1 = gold_ids[item["index"]]
