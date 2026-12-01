@@ -51,6 +51,7 @@ def tokenize(sentence: str):
     return sentence.lower().split()
 
 tokenized_contexts = [tokenize(c) for c in contexts]
+tokenized_contexts_lookup =
 bm25 = BM25Okapi(tokenized_contexts)
 
 # Reciproval rank fusion
@@ -80,7 +81,7 @@ for item in questions:
     dense_hits = [int(score) for score in (-dense_scores[0]).argsort()[:FUSION_RANKING_CUTOFF]]
     dense_hit1 = dense_hits[0]
 
-    bm25_hits = [tokenized_contexts.index(c) for c in bm25.get_top_n(tokenize(item["question"]), tokenized_contexts, n=FUSION_RANKING_CUTOFF)]
+    bm25_hits = [contexts.index(c) for c in bm25.get_top_n(tokenize(item["question"]), contexts, n=FUSION_RANKING_CUTOFF)]
     bm25_hit1 = bm25_hits[0]
 
     gold_hit1 = gold_ids[item["index"]]

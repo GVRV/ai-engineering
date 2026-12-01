@@ -58,7 +58,7 @@ Total Cross-Encoder Lookup time: 4995.773960001316ms (avg: 249.78869800006578ms)
 # Notes
 
 BM25 hit@1: 14/20
-Reranked hit@1:
+Reranked hit@1: 17/20
 Seconds for one question's 20 pairs: ~250 ms
 Would I ship the reranker for this corpus: yes, the hit@1 clearly improved for a very small performance overhead.
 
