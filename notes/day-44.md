@@ -59,6 +59,14 @@ Total questions where Cross-Encoder Hit@1 matches Gold ID: 17 / 20
 Total questions where Cross-Encoder reply is grounded: 20 / 20
 Total Cross-Encoder Lookup time: 6925.330041997768ms (avg: 346.2665020998884ms)
 
+# Spot Checks
+
+- Row 11, BM25 paste (id 1546). Does that paragraph actually say “Great Yuan (大元)”? Nope, that's a grounding error.
+- Row 13, both pastes (id 621). Does it support “Oxygen is used in cellular respiration”? Yes, both pastes contain the phrase.
+- Row 14, BM25 paste (id 1285). Does it support “Revolutionary civil disobedience”? Yes, the paste contains information about revolutionary civil disobedience
+
+It seems like the judging model occasionally makes errors (maybe when non-english characters are involved?)
+
 # Notes
 
 BM25 grounded: 20/20

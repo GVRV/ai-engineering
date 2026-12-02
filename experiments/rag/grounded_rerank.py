@@ -99,9 +99,9 @@ headers = [
     "BM25 Reply",
     "BM25 Reply Grounded",
     "Cross-Encoder Hit@1 ID",
-    "Cross-Encoder Lookup Time",
     "Cross-Encoder Reply",
     "Cross-Encoder Reply Grounded",
+    # "Cross-Encoder Lookup Time",
 ]
 
 bm_matches_gold = 0
@@ -148,6 +148,14 @@ for item in questions:
     if ce_reply_grounding_bool:
         ce_reply_grounded += 1
 
+    print(f"ID: {item['i']}")
+    print(f"Question: {item['question']}")
+    print(f"BM25 Paste: {contexts[bm25_hit1]}")
+    print(f"BM25 Reply: {bm25_reply}")
+    print(f"Reranked Paste: {contexts[cross_encoder_hit1]}")
+    print(f"Reranked Reply: {ce_reply}")
+    print(f"----")
+
     print_data.append([
         item["i"],
         gold_hit1,
@@ -157,10 +165,10 @@ for item in questions:
         cross_encoder_hit1,
         ce_reply,
         ce_reply_grounding_bool,
-        ce_lookup_time * 1000,
+        # ce_lookup_time * 1000,
     ])
 
-print(tabulate(print_data, headers=headers, tablefmt="grid"))
+# print(tabulate(print_data, headers=headers, tablefmt="grid"))
 print(f"Total questions where BM25 Hit@1 matches Gold ID: {bm_matches_gold} / {len(questions)}")
 print(f"Total questions where BM25 reply is grounded: {bm_reply_grounded} / {len(questions)}")
 print(f"Total questions where Cross-Encoder Hit@1 matches Gold ID: {ce_matches_gold} / {len(questions)}")
