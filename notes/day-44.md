@@ -75,7 +75,4 @@ One question that improved: What brought Warsaw's stock exchange to a stop?
 One question improved by Reranked but not BM25: Who was the original pilot for the first Apollo mission?
 One question improved by BM25 but not Reranked: What type of civil disobedience is accompanied by aggression?
 One question that got worse: None
-Would I put the reranker in the agent: Yes, the quality of the questions answered correctly using grounded facts from the retrieved text went up.
-
-What I still find shaky, in full sentences:
-- Nothing
+Would I put the reranker in the agent: Yes, the quality of the questions answered correctly using grounded facts from the retrieved text went up. Grounded rate is 20/20 on both runs, but row 11 is a false YES. Treat the count as an upper bound.
