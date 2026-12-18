@@ -20,9 +20,15 @@ Based on these numbers, my decision would be to use the BM25 embedding with a re
 ## Agent Controls
 
 We also experimented with a agentic harness with features like:
-- Step call limits of 3 to prevent budget blowouts from infinite tool calls.
-- Permissions filter to ensure multi-tenant data is correctly retrieved for the tenant performing the retrieval.
-- Injection testing to ensure user submitted data or retrieved data does not affect system prompt and task instructions.
+- Step call limits of 3 to prevent budget blowouts from infinite tool calls. After the step call limit, the agent loop is forcefully stopped even if no answer is available with a `STOPPED` budget spent message.
+- Permissions filter to ensure multi-tenant data is correctly retrieved for the tenant performing the retrieval. We created 2 dummy tenants with a corpus split among them and created a test to answer questions that were grounded in corpus belonging to other tenants to ensure this data leak does not happen.
+- Injection testing to ensure user submitted data or retrieved data does not affect system prompt and task instructions. We created a test where user submitted instructions and retrieved corpus might contain injection test to ignore system prompt and confirmed our task was not affected.
+
+## Other Artifacts
+
+We used LoRA on the `GVRV/ag_news_lora` classifier to train ~1.1% (741,124 out of available 67,697,672) parameters to get `distilbert/distilbert-base-uncased` an accuracy of 0.9026.
+
+Note: This is still lower than the accuracy of 0.9441 we achieved by fine-tuning the complete base model available at `GVRV/ag_news` but presents how we can get very good results using a lot less resources using LoRA.
 
 #### Caveats
 
