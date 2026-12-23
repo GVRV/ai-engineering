@@ -48,7 +48,7 @@ def complete_with_tool_calls(system: str, user: str, extra_messages=None, tools=
     return resp.choices[0].message
 
 
-def complete(system: str, user: str) -> str:
+def complete(system: str, user: str, response_format=None) -> str:
     resp = client.chat.completions.create(
         model="openai/gpt-oss-20b",  # if this id 404s, print client.models.list() and pick a chat model
         messages=[
@@ -56,6 +56,7 @@ def complete(system: str, user: str) -> str:
             {"role": "user", "content": user},
         ],
         temperature=0,
+        response_format=response_format,
     )
     update_usage(resp.usage)
     return resp.choices[0].message.content
